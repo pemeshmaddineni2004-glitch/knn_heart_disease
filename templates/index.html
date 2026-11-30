@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vihara Tech | Heart Disease Prediction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: 'Poppins', sans-serif;
+
+            color: #222;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(255, 69, 0, 0.18),
+                    transparent 25%
+                ),
+
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(190, 0, 40, 0.15),
+                    transparent 28%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #fff7f3,
+                    #ffffff,
+                    #fff0e9
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+        .main-card {
+
+            width: 100%;
+
+            max-width: 950px;
+
+            background: rgba(255,255,255,0.95);
+
+            border-radius: 28px;
+
+            padding: 45px;
+
+            box-shadow:
+                0 30px 80px rgba(100,20,0,0.15),
+                0 10px 30px rgba(0,0,0,0.06);
+
+            border: 1px solid rgba(255,69,0,0.12);
+
+            position: relative;
+        }
+
+        .main-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: 7px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a80000,
+                    #ff3d00,
+                    #ff7900,
+                    #a80000
+                );
+        }
+
+        .brand {
+
+            text-align: center;
+
+            margin-bottom: 8px;
+        }
+
+        .brand h1 {
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: 48px;
+
+            letter-spacing: 2px;
+
+            color: #b00000;
+
+            text-transform: uppercase;
+        }
+
+        .brand span {
+
+            color: #ff4b00;
+        }
+
+        .tagline {
+
+            text-align: center;
+
+            font-size: 15px;
+
+            color: #777;
+
+            margin-bottom: 25px;
+        }
+
+        .badge {
+
+            width: fit-content;
+
+            margin: 0 auto 25px;
+
+            padding: 8px 18px;
+
+            border-radius: 50px;
+
+            background: #fff0ea;
+
+            color: #c00000;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+        }
+
+        .form-box {
+
+            background: #fff;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            border: 1px solid #eeeeee;
+        }
+
+        .form-title {
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            margin-bottom: 25px;
+        }
+
+        .form-title span {
+
+            color: #ff4500;
+        }
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .input-group {
+
+            margin-bottom: 5px;
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            color: #333;
+        }
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border: 2px solid #eeeeee;
+
+            border-radius: 12px;
+
+            background: #fafafa;
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 14px;
+
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+
+            background: white;
+
+            border-color: #ff4500;
+
+            box-shadow:
+                0 0 0 4px rgba(255,69,0,0.08);
+        }
+
+        .predict-btn {
+
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #a80000,
+                    #ff4500,
+                    #ff7300
+                );
+
+            color: white;
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(255,69,0,0.25);
+        }
+
+        .prediction {
+
+            margin-top: 28px;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #a80000,
+                    #ff4500,
+                    #ff7000
+                );
+
+            color: white;
+
+            text-align: center;
+        }
+
+        .prediction-label {
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 8px;
+        }
+
+        .prediction-value {
+
+            font-size: 25px;
+
+            font-weight: 800;
+        }
+
+        .project-info {
+
+            text-align: center;
+
+            margin-top: 35px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #eeeeee;
+        }
+
+        .project-info h2 {
+
+            font-family: 'Anton', sans-serif;
+
+            font-size: 28px;
+
+            color: #b00000;
+        }
+
+        .orange {
+
+            color: #ff4500;
+        }
+
+        .project-info p {
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            font-size: 12px;
+
+            color: #999;
+        }
+
+        .footer strong {
+
+            color: #b00000;
+        }
+
+        @media (max-width: 768px) {
+
+            .main-card {
+
+                padding: 30px 20px;
+            }
+
+            .brand h1 {
+
+                font-size: 38px;
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="main-card">
+
+    <div class="brand">
+
+        <h1>
+            VIHARA <span>TECH</span>
+        </h1>
+
+    </div>
+
+
+    <div class="tagline">
+
+        Machine Learning • Data Science • Artificial Intelligence
+
+    </div>
+
+
+    <div class="badge">
+
+        Heart Disease Classification Project
+
+    </div>
+
+
+    <div class="form-box">
+
+        <div class="form-title">
+
+            ❤️ Patient
+            <span>Health Details</span>
+
+        </div>
+
+
+        <form action="/predict" method="post">
+
+            <div class="form-grid">
+
+
+                <!-- 1 Age -->
+
+                <div class="input-group">
+
+                    <label>Age</label>
+
+                    <input
+                        type="number"
+                        name="age"
+                        placeholder="Enter age"
+                        step="any"
+                        required>
+
+                </div>
+
+
+                <!-- 2 Blood Pressure -->
+
+                <div class="input-group">
+
+                    <label>Blood Pressure</label>
+
+                    <input
+                        type="number"
+                        name="blood_pressure"
+                        placeholder="Enter blood pressure"
+                        step="any"
+                        required>
+
+                </div>
+
+
+                <!-- 3 Cholesterol -->
+
+                <div class="input-group">
+
+                    <label>Cholesterol Level</label>
+
+                    <input
+                        type="number"
+                        name="cholesterol"
+                        placeholder="Enter cholesterol"
+                        step="any"
+                        required>
+
+                </div>
+
+
+                <!-- 4 Exercise -->
+
+                <div class="input-group">
+
+                    <label>Exercise Habits</label>
+
+                    <select name="exercise" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            Low
+                        </option>
+
+                        <option value="1">
+                            Medium
+                        </option>
+
+                        <option value="2">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 5 Smoking -->
+
+                <div class="input-group">
+
+                    <label>Smoking</label>
+
+                    <select name="smoking" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 6 Family Heart Disease -->
+
+                <div class="input-group">
+
+                    <label>Family Heart Disease</label>
+
+                    <select name="family_heart" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 7 Diabetes -->
+
+                <div class="input-group">
+
+                    <label>Diabetes</label>
+
+                    <select name="diabetes" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 8 BMI -->
+
+                <div class="input-group">
+
+                    <label>BMI</label>
+
+                    <input
+                        type="number"
+                        name="bmi"
+                        placeholder="Enter BMI"
+                        step="any"
+                        required>
+
+                </div>
+
+
+                <!-- 9 High Blood Pressure -->
+
+                <div class="input-group">
+
+                    <label>High Blood Pressure</label>
+
+                    <select name="high_bp" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 10 Low HDL -->
+
+                <div class="input-group">
+
+                    <label>Low HDL Cholesterol</label>
+
+                    <select name="low_hdl" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 11 High LDL -->
+
+                <div class="input-group">
+
+                    <label>High LDL Cholesterol</label>
+
+                    <select name="high_ldl" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 12 Alcohol -->
+
+                <div class="input-group">
+
+                    <label>Alcohol Consumption</label>
+
+                    <select name="alcohol" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            Low
+                        </option>
+
+                        <option value="1">
+                            Medium
+                        </option>
+
+                        <option value="2">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 13 Stress -->
+
+                <div class="input-group">
+
+                    <label>Stress Level</label>
+
+                    <select name="stress" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            Low
+                        </option>
+
+                        <option value="1">
+                            Medium
+                        </option>
+
+                        <option value="2">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 14 Sleep -->
+
+                <div class="input-group">
+
+                    <label>Sleep Hours</label>
+
+                    <input
+                        type="number"
+                        name="sleep_hours"
+                        placeholder="Enter sleep hours"
+                        step="any"
+                        required>
+
+                </div>
+
+
+                <!-- 15 Sugar -->
+
+                <div class="input-group">
+
+                    <label>Sugar Consumption</label>
+
+                    <select name="sugar" required>
+
+                        <option value="" disabled selected>
+                            Select
+                        </option>
+
+                        <option value="0">
+                            Low
+                        </option>
+
+                        <option value="1">
+                            Medium
+                        </option>
+
+                        <option value="2">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 16 Triglyceride -->
+
+                <div class="input-group">
+
+                    <label>Triglyceride Level</label>
+
+                    <input
+                        type="number"
+                        name="triglyceride"
+                        placeholder="Enter triglyceride"
+                        step="any"
+                        required>
+
+                </div>
+
+
+                <!-- 17 Fasting Blood Sugar -->
+
+                <div class="input-group">
+
+                    <label>Fasting Blood Sugar</label>
+
+                    <input
+                        type="number"
+                        name="fasting_blood_sugar"
+                        placeholder="Enter fasting blood sugar"
+                        step="any"
+                        required>
+
+                </div>
+
+
+                <!-- 18 CRP -->
+
+                <div class="input-group">
+
+                    <label>CRP Level</label>
+
+                    <input
+                        type="number"
+                        name="crp"
+                        placeholder="Enter CRP level"
+                        step="any"
+                        required>
+
+                </div>
+
+
+            </div>
+
+
+            <button type="submit" class="predict-btn">
+
+                🚀 Predict Heart Disease
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if prediction_text %}
+
+    <div class="prediction">
+
+        <div class="prediction-label">
+
+            Prediction Result
+
+        </div>
+
+        <div class="prediction-value">
+
+            {{ prediction_text }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="project-info">
+
+        <h2>
+
+            Heart Disease
+            <span class="orange">
+                Prediction
+            </span>
+
+        </h2>
+
+        <p>
+            Machine Learning Classification System
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+
+        © 2026
+        <strong>Vihara Tech</strong>
+        • Machine Learning Project
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
